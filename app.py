@@ -1,4 +1,5 @@
 import base64
+import mimetypes
 import hashlib
 import hmac
 import json
@@ -1501,15 +1502,14 @@ def api_me():
 def api_generate_document():
     data = get_json_dict()
     doc_type = data.get('docType')
-    if doc_type not in ('tin', 'bl'):
+    if doc_type not in ('tin', 'bl', 'nida'):
         return jsonify({'error': 'Aina ya hati si sahihi.'}), 400
 
     if rate_limited(f'generate:user:{g.user_id}', 30, 60):
         return too_many_requests()
 
-    doc_label = clean_text(
-        data.get('docLabel') or ('TIN Certificate' if doc_type == 'tin' else 'Business License'), 120
-    ) or ('TIN Certificate' if doc_type == 'tin' else 'Business License')
+    default_label = {'tin': 'TIN Certificate', 'bl': 'Business License', 'nida': 'NIDA Copy'}[doc_type]
+    doc_label = clean_text(data.get('docLabel') or default_label, 120) or default_label
     try:
         result = sb_rpc(
             'deduct_generation_coins',
@@ -1829,7 +1829,19 @@ ALLOWED_STATIC_EXT = {
     '.html', '.css', '.js', '.mjs', '.json', '.webmanifest', '.txt',
     '.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.ico',
     '.woff', '.woff2', '.ttf', '.otf', '.mp3', '.mp4', '.webm', '.wav', '.ogg',
+    '.wasm', '.tflite', '.onnx',
 }
+mimetypes.add_type('application/wasm', '.wasm')
+mimetypes.add_type('application/octet-stream', '.tflite')
+mimetypes.add_type('application/octet-stream', '.onnx')
+
+
+@app.route('/nida')
+@app.route('/nida/')
+def nida_app():
+    return send_from_directory('nida', 'index.html')
+
+
 BLOCKED_STATIC_NAMES = {
     'app.py', 'vercel.json', 'package.json', 'package-lock.json', 'requirements.txt',
     'node_modules', '__pycache__', 'venv', '.venv', 'api', 'pages',

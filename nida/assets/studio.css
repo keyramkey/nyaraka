@@ -1,0 +1,135 @@
+/* NIDA Studio — muonekano mpya (mobile-first). Inapakiwa baada ya CSS kuu, kwa hiyo inashinda. */
+:root{--oe-blue:#1d4ed8;--oe-blue2:#2563eb;--oe-ink:#0f172a;--oe-mut:#64748b;--oe-line:#e2e8f0;--oe-bg:#f1f4fb}
+html,body{background:var(--oe-bg)!important;-webkit-text-size-adjust:100%}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif}
+.min-h-screen{background:var(--oe-bg)!important}
+.oe-wrap{padding-top:12px}
+
+/* ---------- Hero ---------- */
+.oe-hero{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#3b82f6 100%);border-radius:22px;padding:16px 16px 14px;margin-bottom:14px;color:#fff;box-shadow:0 14px 30px -16px rgba(29,78,216,.7)}
+.oe-hero-top{display:flex;align-items:center;gap:12px}
+.oe-hero-ic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.oe-hero-tx{flex:1;min-width:0}
+.oe-hero-tx h1{font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.oe-hero-tx p{font-size:12.5px;opacity:.85;margin-top:2px;line-height:1.35}
+.oe-hero-act{display:flex;gap:6px;flex:none}
+.oe-hero-act button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:11px;background:rgba(255,255,255,.16);color:#fff;font-size:12.5px;font-weight:600;border:1px solid rgba(255,255,255,.18)}
+.oe-hero-act button:active{background:rgba(255,255,255,.28)}
+.oe-steps{display:flex;align-items:center;gap:6px;margin-top:14px}
+.oe-steps li{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:34px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12px;font-weight:600;color:rgba(255,255,255,.75);white-space:nowrap}
+.oe-steps li b{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.22);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.oe-steps li.on{background:#fff;color:var(--oe-blue)}
+.oe-steps li.on b{background:var(--oe-blue);color:#fff}
+.oe-steps li.done{background:rgba(255,255,255,.22);color:#fff}
+.oe-steps li.done b{background:#22c55e;color:#fff}
+
+/* ---------- Cards ---------- */
+.oe-card{border:1px solid rgba(226,232,240,.9)!important;border-radius:22px!important;box-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 30px -20px rgba(15,23,42,.25)}
+.oe-sec{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--oe-blue);display:flex;align-items:center;gap:8px}
+.oe-sec::after{content:"";flex:1;height:1px;background:var(--oe-line)}
+.oe-form label,.oe-form .mb-1\.5{font-weight:600}
+
+/* ---------- Inputs ---------- */
+.oe-form input[type=text],.oe-form input[type=date]{height:52px;border-radius:14px;border:1.5px solid var(--oe-line);background:#f8fafc;font-size:16px;padding-inline:14px;transition:border-color .15s,box-shadow .15s,background .15s}
+.oe-form input[type=text]:focus,.oe-form input[type=date]:focus{background:#fff;border-color:var(--oe-blue2);box-shadow:0 0 0 4px rgba(37,99,235,.12);outline:none}
+.oe-form .grid.h-11{height:52px;border-radius:14px;padding:4px}
+.oe-form .grid.h-11 button{border-radius:11px;font-size:15px}
+.oe-form .grid.h-11 button.bg-white{color:var(--oe-blue);box-shadow:0 2px 8px rgba(15,23,42,.12)}
+
+/* ---------- Upload ---------- */
+.oe-upload{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;border-radius:18px;border:2px dashed #93b4f5;background:linear-gradient(180deg,#f5f9ff,#eef4ff);color:var(--oe-ink);transition:transform .1s,border-color .15s}
+.oe-upload:active{transform:scale(.985);border-color:var(--oe-blue2)}
+.oe-upload-ic{width:50px;height:50px;border-radius:16px;background:var(--oe-blue2);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 8px 18px -8px rgba(37,99,235,.9)}
+.oe-upload-ic svg{width:24px;height:24px}
+.oe-upload-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.oe-upload-tx strong{font-size:15px;font-weight:800}
+.oe-upload-tx small{font-size:12px;color:var(--oe-mut);line-height:1.4}
+.oe-photo{border-radius:18px!important;border:1.5px solid var(--oe-line)!important;overflow:hidden}
+.oe-photo>div:first-child{padding:12px!important;gap:14px!important}
+.oe-photo>div:first-child>div:first-child{width:84px;height:84px;border-radius:14px!important;background-color:#fff;background-image:linear-gradient(45deg,#e2e8f0 25%,transparent 25%,transparent 75%,#e2e8f0 75%),linear-gradient(45deg,#e2e8f0 25%,transparent 25%,transparent 75%,#e2e8f0 75%);background-size:14px 14px;background-position:0 0,7px 7px}
+.oe-photo input[type=checkbox]{width:22px;height:22px}
+.oe-photo label.flex{font-size:14px!important}
+.oe-photo .mt-1.flex button{height:36px;padding:0 14px;border-radius:10px;background:#eff4ff;font-size:13px!important;text-decoration:none!important}
+.oe-photo .mt-1.flex button+button{background:#fff1f2;color:#e11d48}
+.oe-photo summary{padding:14px 14px!important;font-size:14px!important}
+.oe-photo input[type=range]{height:30px}
+.oe-form canvas.h-\[64px\]{height:68px}
+
+/* ---------- Actions ---------- */
+.oe-actions{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.oe-actions>*{margin:0!important}
+.oe-actions button{height:54px;border-radius:16px;font-weight:800;font-size:15px}
+.oe-actions>button:first-of-type:not(:only-of-type){grid-column:auto}
+.oe-actions>button.bg-blue-700{background:linear-gradient(135deg,#1d4ed8,#2563eb);box-shadow:0 12px 22px -10px rgba(29,78,216,.8)}
+.oe-actions>button.bg-blue-700:active{transform:scale(.985)}
+.oe-actions>.grid button{padding:0 18px;border:1.5px solid var(--oe-line);background:#fff;color:var(--oe-ink)}
+.oe-actions>p{grid-column:1/-1;order:-1;font-size:12.5px;text-align:center;color:var(--oe-mut);padding:0}
+.oe-actions>button:only-of-type{grid-column:1/-1}
+
+/* ---------- Preview ---------- */
+.oe-seg{padding:4px!important;border-radius:14px!important;background:#eef2f9!important}
+.oe-seg button{flex:1;height:38px!important;border-radius:11px!important;font-size:13.5px!important;font-weight:700!important}
+.oe-seg button.bg-white{color:var(--oe-blue)!important;box-shadow:0 2px 8px rgba(15,23,42,.1)!important}
+.oe-preview>div:first-child{gap:8px!important}
+.oe-canvas-wrap{border-radius:16px!important;background:#eef2f9!important}
+.oe-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:300px;padding:24px;border-radius:16px;background:repeating-linear-gradient(135deg,#f6f8fd,#f6f8fd 12px,#f1f4fb 12px,#f1f4fb 24px);border:1.5px dashed #cbd5e1}
+.oe-empty-ic{font-size:40px;filter:grayscale(.2)}
+.oe-empty-t{font-size:15px;font-weight:800;color:var(--oe-ink)}
+.oe-empty-s{font-size:12.5px;color:var(--oe-mut);max-width:290px;line-height:1.5}
+
+/* ---------- Mobile / tablet ---------- */
+@media (max-width:1023px){
+  .oe-wrap{padding-bottom:128px;padding-inline:12px}
+  .oe-actions{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--oe-line)!important;box-shadow:0 -10px 30px -18px rgba(15,23,42,.45)}
+  .oe-form{border-bottom-left-radius:22px!important}
+  .oe-preview{scroll-margin-top:10px}
+}
+@media (max-width:420px){
+  .oe-hero{padding:14px 12px 12px;border-radius:20px}
+  .oe-hero-act button span{display:none}
+  .oe-hero-act button{width:36px;padding:0;justify-content:center}
+  .oe-steps li{font-size:11.5px;gap:5px;padding:0 4px}
+  .oe-steps li b{width:18px;height:18px}
+  .oe-empty{min-height:220px}
+}
+@media (min-width:1024px){
+  .oe-wrap{padding-top:24px}
+  .oe-hero{padding:20px 24px 18px}
+  .oe-hero-tx h1{font-size:22px}
+  .oe-steps{max-width:520px}
+  .oe-actions{grid-template-columns:1fr}
+}
+
+/* ---------- Marekebisho ---------- */
+.oe-actions>button.h-12{grid-column:1/-1}
+.oe-actions>button:only-of-type{grid-column:auto}
+.oe-seg button{white-space:nowrap}
+@media (max-width:639px){
+  .oe-preview>div:first-child{flex-direction:column;align-items:stretch!important}
+  .oe-seg{width:100%}
+}
+
+
+/* ===== Embedded mode: studio inaonekana kama ukurasa kamili wa app (kama TIN na Leseni), si web view ===== */
+html.oe-embedded,html.oe-embedded body{background:transparent!important;overflow:hidden!important;height:auto!important;min-height:0!important}
+html.oe-embedded .min-h-screen{background:transparent!important;min-height:0!important}
+html.oe-embedded .oe-wrap{max-width:none!important;padding:0 0 16px!important}
+/* Hero → kichwa cheupe kama form-shell ya TIN/Leseni */
+html.oe-embedded .oe-hero{background:#fff;color:#0f172a;border:1px solid #e2e8f0;border-radius:18px;box-shadow:none;padding:14px 16px;margin-bottom:14px}
+html.oe-embedded .oe-hero-ic{background:#eff4ff}
+html.oe-embedded .oe-hero-tx p{opacity:1;color:#64748b}
+html.oe-embedded .oe-hero-act button{background:#eff4ff;color:#1d4ed8;border:0}
+html.oe-embedded .oe-steps li{background:#f1f5f9;color:#64748b}
+html.oe-embedded .oe-steps li b{background:#e2e8f0;color:#475569}
+html.oe-embedded .oe-steps li.on{background:#1d4ed8;color:#fff}
+html.oe-embedded .oe-steps li.on b{background:#fff;color:#1d4ed8}
+html.oe-embedded .oe-steps li.done{background:#dcfce7;color:#166534}
+/* Kitufe cha Generate/Pakua kisielee juu ya skrini (kilikuwa fixed ndani ya iframe) */
+@media (max-width:1023px){
+  html.oe-embedded .oe-actions{position:static!important;padding:12px 0 0!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:0!important;box-shadow:none!important}
+  html.oe-embedded .oe-wrap{padding-bottom:16px!important}
+}
+
+/* Baada ya Generate: taarifa zimefungwa. Kuhariri = Generate tena (coin tena) */
+.oe-locked .oe-form>div:first-child,.oe-locked .oe-hero-act{pointer-events:none;opacity:.6;-webkit-user-select:none;user-select:none}
+.oe-locked .oe-form>div:first-child::before{content:"🔒 Taarifa zimefungwa. Bonyeza Hariri kubadilisha (Generate tena).";display:block;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:#fff7ed;color:#9a3412;font-size:12.5px;font-weight:700;line-height:1.4}
