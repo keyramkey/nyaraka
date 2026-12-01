@@ -133,3 +133,87 @@ html.oe-embedded .oe-steps li.done{background:#dcfce7;color:#166534}
 /* Baada ya Generate: taarifa zimefungwa. Kuhariri = Generate tena (coin tena) */
 .oe-locked .oe-form>div:first-child,.oe-locked .oe-hero-act{pointer-events:none;opacity:.6;-webkit-user-select:none;user-select:none}
 .oe-locked .oe-form>div:first-child::before{content:"🔒 Taarifa zimefungwa. Bonyeza Hariri kubadilisha (Generate tena).";display:block;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:#fff7ed;color:#9a3412;font-size:12.5px;font-weight:700;line-height:1.4}
+
+
+/* ===================================================================
+   MALIMI COPY — NIDA Studio: muonekano mpya (teal, glass, kona laini)
+   Block hii inashinda iliyotangulia; haibadilishi mantiki yoyote.
+   =================================================================== */
+:root{--oe-blue:#0f766e;--oe-blue2:#0d9488;--oe-teal:#14b8a6;--oe-tl:#f0fdfa;--oe-tl2:#ccfbf1;--oe-ink:#0b1324;--oe-mut:#5b6b80;--oe-line:#e3eaf2;--oe-bg:#eef3f7;--oe-grad:linear-gradient(135deg,#14b8a6 0%,#0d9488 48%,#0f766e 100%)}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;color:var(--oe-ink)}
+
+/* ---------- Hero ---------- */
+.oe-hero,html.oe-embedded .oe-hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#0b3b38 0%,#0f766e 55%,#14b8a6 120%);color:#fff;border:0;border-radius:26px;padding:20px 18px 16px;box-shadow:0 22px 40px -22px rgba(15,118,110,.75)}
+.oe-hero::before,html.oe-embedded .oe-hero::before{content:"";position:absolute;z-index:-1;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 68%)}
+.oe-hero::after,html.oe-embedded .oe-hero::after{content:"";position:absolute;z-index:-1;left:-40px;bottom:-70px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(94,234,212,.22),transparent 70%)}
+.oe-hero-ic,html.oe-embedded .oe-hero-ic{width:52px;height:52px;border-radius:17px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.oe-hero-tx h1{font-size:21px;font-weight:800;letter-spacing:-.025em}
+.oe-hero-tx p,html.oe-embedded .oe-hero-tx p{color:rgba(255,255,255,.82);opacity:1}
+.oe-hero-act button,html.oe-embedded .oe-hero-act button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:12px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.oe-hero-act button:active{background:rgba(255,255,255,.3)}
+
+/* ---------- Hatua 1-2-3 ---------- */
+.oe-steps{gap:8px;margin-top:16px}
+.oe-steps li,html.oe-embedded .oe-steps li{background:rgba(255,255,255,.12);color:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.16);height:36px;transition:background .2s,color .2s,transform .2s}
+.oe-steps li b,html.oe-embedded .oe-steps li b{background:rgba(255,255,255,.22);color:#fff}
+.oe-steps li.on,html.oe-embedded .oe-steps li.on{background:#fff;color:#0f766e;border-color:#fff;box-shadow:0 8px 18px -10px rgba(0,0,0,.45)}
+.oe-steps li.on b,html.oe-embedded .oe-steps li.on b{background:#0f766e;color:#fff}
+.oe-steps li.done,html.oe-embedded .oe-steps li.done{background:rgba(255,255,255,.24);color:#fff}
+.oe-steps li.done b,html.oe-embedded .oe-steps li.done b{background:#34d399;color:#053b2c}
+
+/* ---------- Kadi na vichwa vya sehemu ---------- */
+.oe-card{border:1px solid rgba(227,234,242,.95)!important;border-radius:24px!important;background:#fff;box-shadow:0 1px 2px rgba(11,19,36,.04),0 22px 40px -28px rgba(11,19,36,.28)}
+.oe-sec{color:var(--oe-blue);font-size:11px;letter-spacing:.1em}
+.oe-sec::before{content:"";width:8px;height:8px;border-radius:3px;background:var(--oe-grad);box-shadow:0 0 0 3px var(--oe-tl2);flex:none}
+.oe-sec::after{background:linear-gradient(90deg,var(--oe-line),transparent)}
+.oe-form label,.oe-form .mb-1\.5{color:#25344a;font-weight:700;font-size:13px}
+
+/* ---------- Inputs ---------- */
+.oe-form input[type=text],.oe-form input[type=date]{height:54px;border-radius:16px;border:1.5px solid var(--oe-line);background:#f6f9fb;color:var(--oe-ink);font-weight:600}
+.oe-form input::placeholder{color:#a3b1c2;font-weight:500;text-transform:none}
+.oe-form input[type=text]:hover,.oe-form input[type=date]:hover{border-color:#c4d3df}
+.oe-form input[type=text]:focus,.oe-form input[type=date]:focus,.focus\:border-blue-600:focus{background:#fff;border-color:var(--oe-blue2)!important;box-shadow:0 0 0 4px rgba(20,184,166,.18)!important;outline:none}
+.focus\:ring-blue-600:focus{--tw-ring-color:rgba(20,184,166,.35)!important}
+.oe-form .grid.h-11{height:54px;border-radius:16px;background:#eaf0f5}
+.oe-form .grid.h-11 button{border-radius:12px;font-weight:700}
+.oe-form .grid.h-11 button.bg-white{color:var(--oe-blue);box-shadow:0 4px 12px -4px rgba(11,19,36,.22)}
+
+/* ---------- Pakia picha ---------- */
+.oe-upload{border:2px dashed #5eead4;background:linear-gradient(180deg,#f7fffd,#ecfdf9);border-radius:20px}
+.oe-upload:hover{border-color:var(--oe-teal);background:linear-gradient(180deg,#f0fffc,#e3faf5)}
+.oe-upload:active{border-color:var(--oe-blue2)}
+.oe-upload-ic{background:var(--oe-grad);box-shadow:0 12px 22px -10px rgba(13,148,136,.95);border-radius:17px}
+.oe-upload-tx strong{color:var(--oe-ink)}
+.oe-photo{border-radius:20px!important;border:1.5px solid var(--oe-line)!important}
+.oe-photo .mt-1.flex button{background:var(--oe-tl);color:var(--oe-blue);font-weight:700}
+.oe-photo .mt-1.flex button+button{background:#fff1f2;color:#e11d48}
+.oe-photo input[type=range],.oe-photo input[type=checkbox]{accent-color:#0d9488}
+
+/* ---------- Vitufe (Generate / Pakua) ---------- */
+.oe-actions button{height:56px;border-radius:18px;font-weight:800;letter-spacing:.005em}
+.oe-actions>button.bg-blue-700,.bg-blue-700{background:var(--oe-grad)!important;color:#fff;box-shadow:0 16px 26px -14px rgba(13,148,136,.95),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .15s,box-shadow .15s,filter .15s}
+.oe-actions>button.bg-blue-700:hover,.hover\:bg-blue-800:hover{filter:brightness(1.06);background:var(--oe-grad)!important}
+.oe-actions>button.bg-blue-700:active{transform:scale(.985)}
+.text-blue-700{color:var(--oe-blue)!important}
+.oe-actions>.grid button{border:1.5px solid var(--oe-line);background:#fff;color:var(--oe-ink);border-radius:18px}
+.oe-actions>.grid button:hover{border-color:var(--oe-teal);color:var(--oe-blue)}
+
+/* ---------- Preview ---------- */
+.oe-seg{background:#e8eff4!important;border-radius:16px!important}
+.oe-seg button{border-radius:12px!important;color:#53657b}
+.oe-seg button.bg-white{color:var(--oe-blue)!important;box-shadow:0 4px 12px -4px rgba(11,19,36,.2)!important}
+.oe-canvas-wrap{background:#e8eff4!important;border-radius:20px!important}
+.oe-empty{border:1.5px dashed #b7e6dd;border-radius:20px;background:repeating-linear-gradient(135deg,#f6fcfb,#f6fcfb 12px,#effaf8 12px,#effaf8 24px)}
+.oe-empty-ic{width:76px;height:76px;display:grid;place-items:center;font-size:36px;border-radius:24px;background:#fff;box-shadow:0 16px 30px -18px rgba(13,148,136,.7),0 0 0 6px rgba(204,251,241,.7);filter:none}
+.oe-empty-t{font-size:16px;letter-spacing:-.01em}
+
+/* ---------- Locked state + mobile ---------- */
+.oe-locked .oe-form>div:first-child::before{border-radius:14px}
+@media (max-width:1023px){
+  .oe-actions{background:rgba(255,255,255,.92)}
+}
+@media (max-width:420px){
+  .oe-hero,html.oe-embedded .oe-hero{padding:16px 13px 13px;border-radius:22px}
+  .oe-hero-tx h1{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
