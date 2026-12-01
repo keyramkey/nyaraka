@@ -3295,9 +3295,9 @@ Minimum version required to store current data is: `+i+`.
             }
 
             blCtx.textAlign = 'left';
-            function put(text, x, y, maxW = 415) {
+            function put(text, x, y, maxW = 415, keepCase = false) {
                 if (!text) return;
-                text = text.toUpperCase();
+                if (!keepCase) text = text.toUpperCase();
                 blCtx.fillStyle = '#000000';
                 let fs = 12.5;
                 blCtx.font = `600 ${fs}px ${fontFamily}`;
@@ -3312,9 +3312,9 @@ Minimum version required to store current data is: `+i+`.
             put(issue, 255, 466);
             put(exp, 255, 497);
             put(principal, 255, 525);
-            put(region, 255, 600, 175);
-            put(ward, 255, 632, 175);
-            put(street, 255, 663, 175);
+            put(region, 255, 600, 175, true);
+            put(ward, 255, 632, 175, true);
+            put(street, 255, 663, 175, true);
             put(fee, 255, 728, 175);
 
             if (window.QRCode && window.QRCode.toCanvas) {
