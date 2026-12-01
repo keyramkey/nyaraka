@@ -2191,6 +2191,23 @@ Minimum version required to store current data is: `+i+`.
             });
         }
 
+        // Region/Ward/Street (Leseni): herufi ya kwanza kubwa, zingine ndogo (kila neno)
+        function capPlace(v) {
+            return String(v || '').toLowerCase().replace(/(^|[\s\-\/])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+        }
+        ['bl_region', 'bl_ward', 'bl_street'].forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', () => {
+                const v = capPlace(el.value);
+                if (v !== el.value) {
+                    const a = el.selectionStart, b = el.selectionEnd;
+                    el.value = v;
+                    try { el.setSelectionRange(a, b); } catch (e) {}
+                }
+            });
+        });
+
         function resetBlForm() {
             document.getElementById('bl_type').value = 'NEW LICENSE';
             document.getElementById('bl_principal').value = 'PRINCIPAL';
@@ -3234,9 +3251,9 @@ Minimum version required to store current data is: `+i+`.
             const issue = document.getElementById('bl_issue').value.trim();
             const exp = document.getElementById('bl_expire').value.trim();
             const principal = document.getElementById('bl_principal').value.trim().toUpperCase();
-            const region = document.getElementById('bl_region').value.trim();
-            const ward = document.getElementById('bl_ward').value.trim();
-            const street = document.getElementById('bl_street').value.trim();
+            const region = capPlace(document.getElementById('bl_region').value.trim());
+            const ward = capPlace(document.getElementById('bl_ward').value.trim());
+            const street = capPlace(document.getElementById('bl_street').value.trim());
             const fee = formatFee(document.getElementById('bl_fee').value);
 
             // QR kwa mtindo rasmi: licenceNumber, tin, expireDate, hc (SHA-256 hex herufi kubwa)
@@ -3327,10 +3344,10 @@ Minimum version required to store current data is: `+i+`.
                 if (blEmblemReady) {
                     blCtx.fillStyle = '#FFFFFF';
                     // Tausi ndogo katikati kama nyaraka rasmi: duara jeupe jembamba + nembo ~17% ya QR
-                    blCtx.beginPath(); blCtx.arc(533, 653, 16.5, 0, Math.PI * 2); blCtx.fill();
+                    blCtx.beginPath(); blCtx.arc(533, 653, 20, 0, Math.PI * 2); blCtx.fill();
                     blCtx.save();
-                    blCtx.beginPath(); blCtx.arc(533, 653, 14.5, 0, Math.PI * 2); blCtx.clip();
-                    blCtx.drawImage(blEmblemImg, 518.5, 638.5, 29, 29);
+                    blCtx.beginPath(); blCtx.arc(533, 653, 18, 0, Math.PI * 2); blCtx.clip();
+                    blCtx.drawImage(blEmblemImg, 515, 635, 36, 36);
                     blCtx.restore();
                 }
             }
