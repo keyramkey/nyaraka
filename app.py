@@ -78,6 +78,7 @@ except ValueError:
     _session_days = 30
 SESSION_MAX_AGE_SEC = 60 * 60 * 24 * _session_days
 GENERATION_COIN_COST = 1
+NIDA_COIN_COST = 2  # Copy ya NIDA inatumia coin 2
 FREE_SIGNUP_COINS = 5
 
 PACKAGES = {
@@ -1517,7 +1518,7 @@ def api_generate_document():
                 'p_user_id': g.user_id,
                 'p_doc_type': doc_type,
                 'p_doc_label': doc_label,
-                'p_cost': GENERATION_COIN_COST,
+                'p_cost': NIDA_COIN_COST if doc_type == 'nida' else GENERATION_COIN_COST,
                 'p_now_ms': now_ms(),
             },
         )
