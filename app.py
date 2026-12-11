@@ -718,6 +718,39 @@ def admin_stats():
                     'failed': sum(1 for x in pays if x['status'] == 'failed'), 'documents': len(gens)})
 
 
+@app.route('/api/admin/services', methods=['GET'])
+@require_auth
+@require_admin
+def admin_services():
+    """Huduma zote (TIN / Leseni / NIDA) zilizofanywa na watumiaji, mpya kwanza."""
+    q, t = _q('q'), request.args.get('type', '')
+    params = {'select': 'id,user_id,doc_type,doc_label,coins_spent,created_at', 'order': 'created_at.desc', 'limit': '150'}
+    if t in ('tin', 'bl', 'nida'):
+        params['doc_type'] = f'eq.{t}'
+    try:
+        if q:
+            uconds = [f'full_name.ilike.*{q}*', f'phone.ilike.*{q}*']
+            if q.startswith('0') and q[1:].isdigit():
+                uconds.append(f'phone.ilike.*255{q[1:]}*')
+            found = sb_select('users', {'select': 'id', 'or': '(' + ','.join(uconds) + ')', 'limit': '200'})
+            conds = [f'doc_label.ilike.*{q}*']
+            if found:
+                conds.append('user_id.in.(' + ','.join(str(int(x['id'])) for x in found) + ')')
+            params['or'] = '(' + ','.join(conds) + ')'
+        rows = sb_select('generations', params)
+        ids = sorted({int(x['user_id']) for x in rows})
+        users = {}
+        if ids:
+            for u in sb_select('users', {'select': 'id,full_name,email,phone', 'id': f'in.({",".join(map(str, ids))})'}):
+                users[int(u['id'])] = u
+    except RuntimeError as e:
+        return service_unavailable(e)
+    for x in rows:
+        u = users.get(int(x['user_id'])) or {}
+        x['user'] = {'name': u.get('full_name', ''), 'phone': u.get('phone') or '', 'isAdmin': is_admin_row(u)}
+    return jsonify({'services': rows})
+
+
 @app.route('/api/admin/payments', methods=['GET'])
 @require_auth
 @require_admin
@@ -1511,6 +1544,22 @@ def api_generate_document():
 
     default_label = {'tin': 'TIN Certificate', 'bl': 'Business License', 'nida': 'NIDA Copy'}[doc_type]
     doc_label = clean_text(data.get('docLabel') or default_label, 120) or default_label
+
+    # Admin hutengeneza BURE: hakuna coin zinazokatwa. Rekodi inawekwa kwenye historia (coins_spent = 0).
+    if getattr(g, 'is_admin', False):
+        try:
+            sb_insert('generations', {'user_id': g.user_id, 'doc_type': doc_type, 'doc_label': doc_label,
+                                      'coins_spent': 0, 'created_at': now_ms()})
+            rows = sb_select('users', {'select': '*', 'id': f'eq.{g.user_id}', 'limit': '1'})
+            if not rows:
+                return jsonify({'error': 'Akaunti haipatikani.'}), 404
+            return jsonify({'ok': True, 'coinsSpent': 0, 'user': sanitize_user(rows[0]),
+                            'message': 'Admin: imetengenezwa bure (coin 0 zimekatwa).'})
+        except RuntimeError as e:
+            return service_unavailable(e)
+        except Exception:
+            return jsonify({'error': 'Hitilafu imetokea.'}), 500
+
     try:
         result = sb_rpc(
             'deduct_generation_coins',
