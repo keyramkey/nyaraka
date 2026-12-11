@@ -79,7 +79,7 @@ except ValueError:
 SESSION_MAX_AGE_SEC = 60 * 60 * 24 * _session_days
 GENERATION_COIN_COST = 1
 NIDA_COIN_COST = 2  # Copy ya NIDA inatumia coin 2
-FREE_SIGNUP_COINS = 5
+FREE_SIGNUP_COINS = 2
 
 PACKAGES = {
     'coins_22': {'id': 'coins_22', 'label': '22 Coins', 'amountTzs': 2000, 'coins': 22, 'unlimitedDays': 0, 'category': 'coins'},
@@ -1374,7 +1374,7 @@ def api_register():
             'message': (
                 'Kifaa hiki au kivinjari hiki tayari kilishapokea coin za bure. Akaunti imeundwa na coin 0.'
                 if already_claimed
-                else 'Karibu! Umepokea coin 5 za bure kwa kuanza.'
+                else 'Karibu! Umepokea coin 2 za bure kwa kuanza.'
             ),
         }
     )
