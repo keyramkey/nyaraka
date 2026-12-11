@@ -1,5 +1,5 @@
 /* MALIMI COPY — Service Worker: PWA (offline shell) + Web Push (inafanya kazi hata app ikiwa imefungwa) */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'malimi-shell-' + VERSION;
 const SHELL = [
   '/offline.html',
@@ -40,10 +40,10 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/api/')) return;              // API: kamwe usi-cache (auth, malipo, coins)
   if (url.pathname === '/sw.js') return;
 
-  // Kurasa: mtandao kwanza; ukikosa, onyesha ukurasa wa offline
+  // Kurasa: mtandao kwanza (kila mara toleo jipya, bila cache ya browser); ukikosa, onyesha ukurasa wa offline
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req).catch(() => caches.match('/offline.html'))
+      fetch(req, { cache: 'no-store' }).catch(() => caches.match('/offline.html'))
     );
     return;
   }
